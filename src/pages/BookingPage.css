@@ -1,0 +1,271 @@
+:root{
+  --bg-top: #0f0f13;
+  --bg-bottom: #131225;
+  --panel: rgba(255,255,255,0.03);
+  --accent: #ff1493;
+  --accent-strong: #ff69b4;
+  --muted: #cfc9d6;
+  --text: #ffffff;
+  --border: rgba(255,20,147,0.12);
+  --glass: rgba(255,255,255,0.02);
+  --success: #4caf50;
+}
+
+/* ページ全体 */
+.booking-page {
+  min-height: 100vh;
+  padding: 2rem;
+  background: linear-gradient(to bottom, var(--bg-top), var(--bg-bottom));
+  color: var(--text);
+  font-family: "Segoe UI", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif;
+}
+
+/* コンテナ */
+.booking-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+}
+
+/* タイトル */
+.booking-container h1 {
+  margin: 0 0 1.25rem 0;
+  text-align: left;
+  color: var(--accent);
+  font-size: 1.8rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 6px 18px rgba(0,0,0,0.6);
+}
+
+/* ステップインジケーター */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 2rem;
+  position: relative;
+  padding: 0 0.5rem;
+}
+.step-indicator::before{
+  content:"";
+  position:absolute;
+  left: 40px;
+  right: 40px;
+  top: 26px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(255,20,147,0.06), rgba(255,20,147,0.12));
+  z-index: 0;
+}
+
+.step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  width: 120px;
+  min-width: 80px;
+}
+.step-number {
+  width: 52px;
+  height: 52px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--muted);
+  transition: all 0.22s ease;
+}
+.step-name {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-align: center;
+  font-weight: 600;
+}
+.step.active .step-number {
+  background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(255,20,147,0.18);
+}
+.step.active .step-name {
+  color: var(--accent);
+}
+.step.completed .step-number {
+  background: var(--success);
+  color: #fff;
+  border-color: var(--success);
+  box-shadow: 0 6px 18px rgba(76,175,80,0.12);
+}
+.step.completed .step-name {
+  color: var(--success);
+}
+
+/* ステップライン（小さいスクリーンで非表示） */
+.step-line { flex: 1; height: 2px; background: rgba(255,20,147,0.06); margin: 0 8px; border-radius: 2px; }
+
+/* コンテンツアニメーション */
+.step-content { animation: fadeIn .28s ease both; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform: translateY(0); } }
+
+/* 映画プレビュー */
+.movie-preview {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(255,20,147,0.02), rgba(255,20,147,0.01));
+  border-radius: 8px;
+  border: 1px solid rgba(255,20,147,0.04);
+}
+.movie-preview img {
+  width: 120px;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.preview-info h2 { margin: 0 0 0.35rem 0; color: var(--accent); font-size: 1.25rem; }
+.preview-info p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* スケジュール一覧 */
+.schedules-list { display: grid; gap: 0.9rem; margin-top: 0.8rem; }
+.schedule-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid transparent;
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+.schedule-option:hover { background: rgba(255,20,147,0.04); border-color: rgba(255,20,147,0.06); transform: translateY(-2px); }
+.schedule-option.selected { background: rgba(255,20,147,0.08); border-color: rgba(255,20,147,0.14); box-shadow: 0 10px 30px rgba(255,20,147,0.06); }
+.schedule-info h4 { margin: 0 0 0.3rem 0; color: var(--accent); font-size: 1rem; }
+.schedule-info p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.times { display:flex; gap:0.5rem; margin-top:0.6rem; flex-wrap:wrap; }
+.time-badge { padding: 0.35rem 0.6rem; background: rgba(255,20,147,0.12); color: var(--accent); border-radius: 6px; font-weight:700; font-size:0.9rem; }
+
+/* スケジュール右サイド */
+.schedule-meta { text-align: right; min-width: 110px; }
+.schedule-meta p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+.seats-info { color: var(--success); font-weight: 700; }
+
+/* シアタービュー / 座席選択 */
+.theater-view { margin-top: 1rem; margin-bottom: 1.25rem; }
+.screen {
+  text-align:center;
+  font-weight:800;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  background: rgba(255,20,147,0.06);
+  padding: 0.6rem 1rem;
+  border-radius: 40px;
+  display:inline-block;
+}
+
+/* 座席グリッド */
+.seats-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.5rem;
+  padding: 0.8rem;
+  background: rgba(0,0,0,0.35);
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.seat {
+  aspect-ratio: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.04);
+  color: var(--muted);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .14s ease;
+}
+.seat:hover:not(:disabled) { transform: scale(1.06); background: rgba(255,20,147,0.32); border-color: var(--accent); color: #fff; }
+.seat.selected { background: linear-gradient(90deg, var(--accent), var(--accent-strong)); color: #111; border-color: transparent; box-shadow: 0 8px 22px rgba(255,20,147,0.18); }
+.seat.booked { background: #333; border-color: #444; color: #999; cursor: not-allowed; opacity: 0.9; }
+
+/* 伝説（凡例） */
+.seat-legend { display:flex; gap:1.2rem; justify-content:center; margin-top:0.9rem; margin-bottom:1rem; }
+.legend-item { display:flex; align-items:center; gap:0.6rem; color: var(--muted); font-size:0.92rem; }
+.seat-sample { width:30px; height:30px; border-radius:6px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); }
+.seat-sample.selected { background: linear-gradient(90deg,var(--accent),var(--accent-strong)); border: none; }
+.seat-sample.booked { background: #333; border: 1px solid #444; }
+
+/* 選択情報 */
+.selected-seats {
+  padding: 1rem;
+  background: rgba(255,20,147,0.04);
+  border-left: 4px solid var(--accent);
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  color: var(--muted);
+}
+.selected-seats p { margin: 0.35rem 0; }
+.selected-seats p:last-child { font-weight: 800; color: var(--accent); font-size: 1rem; }
+
+/* 確認エリア / 支払い */
+.confirmation-details {
+  padding: 1rem;
+  background: rgba(255,255,255,0.02);
+  border-radius: 8px;
+  border: 1px solid rgba(255,20,147,0.04);
+  margin-bottom: 1rem;
+}
+.confirmation-item { display:flex; justify-content:space-between; gap: 1rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(255,20,147,0.03); }
+.confirmation-item:last-child { border-bottom: none; }
+.confirmation-item label { color: var(--accent); font-weight: 700; }
+.confirmation-item p { color: var(--muted); margin: 0; }
+.confirmation-item.total { background: rgba(255,20,147,0.06); padding: 0.8rem; border-radius: 6px; }
+
+/* 支払いメソッド */
+.payment-method { padding: 1rem; border-radius: 8px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,20,147,0.03); margin-bottom: 1rem; }
+.payment-method h4 { margin: 0 0 0.6rem 0; color: var(--accent); }
+
+/* ボタン群 */
+.step-buttons { display:flex; gap: 0.75rem; justify-content: space-between; margin-top: 1rem; }
+.btn { padding: 0.9rem 1.2rem; border-radius: 8px; font-weight: 800; border: none; cursor: pointer; transition: all .14s ease; }
+.btn-secondary { background: rgba(255,255,255,0.03); color: var(--muted); border: 1px solid rgba(255,255,255,0.04); }
+.btn-secondary:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.5); }
+.btn-primary { background: linear-gradient(90deg, var(--accent), var(--accent-strong)); color: #111; box-shadow: 0 10px 30px rgba(255,20,147,0.12); }
+.btn-primary:disabled { opacity: 0.5; transform: none; cursor: not-allowed; box-shadow: none; }
+
+/* モバイル調整 */
+@media (max-width: 920px) {
+  .booking-container { padding: 1.2rem; }
+  .movie-preview { flex-direction: column; align-items: flex-start; }
+  .movie-preview img { width: 100%; height: 220px; object-fit: cover; }
+  .schedules-list { gap: 0.6rem; }
+  .step { width: auto; min-width: 60px; }
+  .step-indicator::before { left: 20px; right: 20px; top: 28px; }
+  .seats-grid { grid-template-columns: repeat(8, 1fr); }
+  .schedule-meta { text-align: left; }
+  .step-buttons { flex-direction: column-reverse; gap: 0.6rem; }
+}
+
+/* 小型モバイル */
+@media (max-width: 520px) {
+  .seats-grid { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .seat { font-size: 0.65rem; }
+  .movie-preview img { height: 180px; }
+  .booking-container h1 { font-size: 1.2rem; }
+}
